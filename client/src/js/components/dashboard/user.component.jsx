@@ -1,7 +1,9 @@
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, Link } from 'react-router';
-import { Pagination } from 'react-materialize';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
+import { Pagination } from '../../ui-compat';
 import Navbar from '../common/nav.component';
 import Searchbar from '../common/searchbar.component';
 import UserDocs from '../docs/userDocs.component';
@@ -220,7 +222,7 @@ class UserDashboard extends Component {
 }
 
 UserDashboard.contextTypes = {
-  router: React.PropTypes.object.isRequired
+  router: PropTypes.object.isRequired
 };
 
 const mapDispatchToProps = (dispatch) => {

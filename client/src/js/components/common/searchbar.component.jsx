@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { browserHistory, Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
 import jwtDecode from 'jwt-decode';
 import AddDoc from '../docs/adddoc.component';
 import searchUsers from '../../actions/userManagement/searchUsers.js';

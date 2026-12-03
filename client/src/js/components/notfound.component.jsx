@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
-import { Row, Col } from 'react-materialize';
-import { Link } from 'react-router';
+import { Row, Col } from '../ui-compat';
+import { Link } from 'react-router-dom';
 
 /**
  *

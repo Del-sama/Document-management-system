@@ -21,8 +21,7 @@ module.exports = (sequelize, DataTypes) => {
       }
     },
   }, {
-    classMethods: {
-      associate: (models) => {
+    associate: (models) => {
         Document.belongsTo(models.User, {
           onDelete: 'CASCADE',
           foreignKey: {
@@ -30,8 +29,7 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false
           }
         });
-      }
-    },
+      },
     freezeTableName: true
   });
   return Document;

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { browserHistory } from 'react-router';
+import { browserHistory } from '../../browserHistory';
 import * as actionTypes from '../actionTypes';
 
 /**

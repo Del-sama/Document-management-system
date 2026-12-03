@@ -2,7 +2,7 @@ import axios from 'axios';
 import jwtDecode from 'jwt-decode';
 import * as actionTypes from '../actionTypes';
 
-export const loginSuccessful = user => ({ type: actionTypes.LOGIN_SUCCESFUL, user });
+export const loginSuccessful = user => ({ type: actionTypes.LOGIN_SUCCESSFUL, user });
 
 /**
  *signup action - dispatches the action to signup users

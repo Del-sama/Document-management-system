@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import Login from './login.component';
-import { Row, Col, Input, Button } from 'react-materialize';
-import { browserHistory, Link } from 'react-router';
+import { Row, Col } from '../ui-compat';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../browserHistory';
 
 
 /**

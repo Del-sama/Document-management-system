@@ -1,16 +1,10 @@
 {
   "development": {
-    "username": "",
-    "password": null,
-    "database": "document-management-system",
-    "host": "127.0.0.1",
+    "use_env_variable": "DATABASE_URL",
     "dialect": "postgres"
   },
   "test": {
-    "username": "",
-    "password": null,
-    "database": "dms_test",
-    "host": "127.0.0.1",
+    "use_env_variable": "DATABASE_URL_TEST",
     "dialect": "postgres"
   },
   "travis": {
