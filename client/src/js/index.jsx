@@ -1,6 +1,5 @@
-import ReactDom from 'react-dom';
 import React from 'react';
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import App from './components/app.component';
 import { Provider } from 'react-redux';
 import { thunk } from 'redux-thunk';
@@ -15,8 +14,9 @@ const store = createStore(
   applyMiddleware(thunk)
 );
 
-ReactDom.render(
-<Provider store={store}>
-  <App  />
-</Provider>, document.getElementById('react-app')
+const root = createRoot(document.getElementById('react-app'));
+root.render(
+  <Provider store={store}>
+    <App />
+  </Provider>
 );
