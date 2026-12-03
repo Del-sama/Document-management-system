@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Router, Route, browserHistory } from 'react-router';
+import { Router, Route } from 'react-router-dom';
+import { browserHistory } from '../browserHistory';
 import Index from './index.component';
 import Login from './login.component';
 import Signup from './signup.component';

@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { browserHistory, Link } from 'react-router';
-import { Pagination } from 'react-materialize';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
+import { Pagination } from '../../ui-compat';
 import Navbar from '../common/nav.component';
 import Searchbar from '../common/searchbar.component';
 import AllDocs from '../docs/allDocs.component';

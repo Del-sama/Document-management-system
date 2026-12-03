@@ -1,5 +1,6 @@
 import { connect } from 'react-redux';
-import { browserHistory, Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
 import jwtDecode from 'jwt-decode';
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
