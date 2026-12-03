@@ -1,4 +1,4 @@
-const bcrypt = require('bcrypt-nodejs');
+const bcrypt = require('bcryptjs');
 
 module.exports = (sequelize, DataTypes) => {
   const User = sequelize.define('User', {
@@ -33,8 +33,7 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: 2
     }
   }, {
-    classMethods: {
-      associate: (models) => {
+    associate: (models) => {
         User.belongsTo(models.Role, {
           foreignKey: {
             name: 'roleId',
@@ -44,27 +43,20 @@ module.exports = (sequelize, DataTypes) => {
         User.hasMany(models.Document, {
           foreignKey: 'userId'
         });
-      }
-    },
-    instanceMethods: {
-      validPassword(password) {
-        return bcrypt.compareSync(password, this.password);
-      },
-
-      generateHash() {
-        this.password = bcrypt.hashSync(this.password, bcrypt.genSaltSync(8));
-      }
     },
 
     hooks: {
       beforeCreate: (user) => {
-        user.generateHash();
+        user.password = bcrypt.hashSync(user.password, 8);
       },
       beforeUpdate: (newUser) => {
-        newUser.generateHash();
+        newUser.password = bcrypt.hashSync(newUser.password, 8);
       }
     },
     freezeTableName: true
   });
+  User.prototype.validPassword = function validPassword(password) {
+    return bcrypt.compareSync(password, this.password);
+  };
   return User;
 };

@@ -1,5 +1,5 @@
+require('dotenv').config();
 const express = require('express');
-const parser = require('body-parser');
 const path = require('path');
 const webpack = require('webpack');
 const webpackDevMiddleware = require('webpack-dev-middleware');
@@ -20,14 +20,14 @@ const port = process.env.PORT || 5050;
 if (process.env.NODE_ENV !== 'test') {
   const compiler = webpack(webpackConfig);
   app.use(webpackDevMiddleware(compiler, {
-    noInfo: true,
-    publicPath: webpackConfig.output.publicPath
+    publicPath: webpackConfig.output.publicPath,
+    stats: 'errors-warnings'
   }));
   app.use(webpackHotMiddleware(compiler));
 }
 
-app.use(parser.urlencoded({ extended: true }));
-app.use(parser.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.use(logger('tiny'));
 
@@ -41,6 +41,10 @@ app.use(swaggerRoute());
 app.use(searchRoute());
 
 app.use(express.static(path.join(__dirname, 'client/dist')));
+app.get(['/app', '/app/'], (req, res) => {
+  res.sendFile(`${__dirname}/client/dist/index.html`);
+});
+
 app.get('/app/*', (req, res) => {
   res.sendFile(`${__dirname}/client/dist/index.html`);
 });

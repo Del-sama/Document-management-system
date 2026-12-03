@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Router, Route, browserHistory } from 'react-router';
+import { Router, Route, Switch } from 'react-router-dom';
+import { browserHistory } from '../browserHistory';
 import Index from './index.component';
 import Login from './login.component';
 import Signup from './signup.component';
@@ -26,14 +27,16 @@ class App extends Component {
   render() {
     return (
       <Router history={browserHistory}>
-          <Route path='/app/' component={Index} />
-          <Route path='/app/login' component={Login} />
-          <Route  path='/app/signup' component={Signup} />
-          <Route  path='/app/dashboard' component={Dashboard} />
-          <Route  path='/app/profile' component={ViewUser} />
-          <Route  path='/app/profile/edit' component={EditUser} />
-          <Route  path='/app/user/role-edit' component={EditUsersRole} />
-          <Route  path='/*' component={NotFound} />
+        <Switch>
+          <Route exact path='/app' component={Index} />
+          <Route exact path='/app/login' component={Login} />
+          <Route exact path='/app/signup' component={Signup} />
+          <Route exact path='/app/dashboard' component={Dashboard} />
+          <Route exact path='/app/profile' component={ViewUser} />
+          <Route exact path='/app/profile/edit' component={EditUser} />
+          <Route exact path='/app/user/role-edit' component={EditUsersRole} />
+          <Route component={NotFound} />
+        </Switch>
       </Router>
     );
   }

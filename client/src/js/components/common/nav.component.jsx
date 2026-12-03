@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import jwtDecode from 'jwt-decode';
 import { connect } from 'react-redux';
-import { browserHistory, Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
 import logoutAction from '../../actions/authorizationManagement/logoutAction';
 
 /**

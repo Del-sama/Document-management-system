@@ -1,5 +1,5 @@
 const express = require('express');
-const parser = require('body-parser');
+require('dotenv').config();
 const usersRoute = require('./routes/user');
 const rolesRoute = require('./routes/role');
 const indexRoute = require('./routes/index');
@@ -9,8 +9,8 @@ const logger = require('morgan');
 
 const app = express();
 
-app.use(parser.urlencoded({ extended: true }));
-app.use(parser.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.use(logger('tiny'));
 

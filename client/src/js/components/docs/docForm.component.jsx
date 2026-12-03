@@ -1,9 +1,10 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { browserHistory, Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
 import jwtDecode from 'jwt-decode';
 import newDocument from '../../actions/documentManagement/newDocument';
-import TinyMCE from 'react-tinymce';
+import { Editor } from '@tinymce/tinymce-react';
 
 const ResponseMessage = (props) => {
   if (props.status === 'success') {
@@ -73,7 +74,6 @@ export class CreateDocument extends Component {
       access: nextProps.document.access,
       status: nextProps.document.status
     });
-    tinymce.activeEditor.setContent(nextProps.document.content);
   }
 
   /**
@@ -94,9 +94,9 @@ export class CreateDocument extends Component {
    *
    * @memberOf CreateDocument
    */
-  contentOnChange(event) {
+  contentOnChange(content) {
     this.setState({
-      content: event.target.getContent()
+      content
     });
   }
 
@@ -144,14 +144,13 @@ export class CreateDocument extends Component {
             </div>
             <div className='row'>
                 <div className='input-field col s12' id="content">
-                   <TinyMCE
-                    content={this.state.content || ''}
-                    name='content'
-                    config={{
+                   <Editor
+                    value={this.state.content || ''}
+                    init={{
                       plugins: 'autolink link image lists print preview',
                       toolbar: 'undo redo | bold italic | alignleft aligncenter alignright'
                     }}
-                    onChange={this.contentOnChange}
+                    onEditorChange={this.contentOnChange}
                   />
                 </div>
               </div>

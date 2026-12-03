@@ -7,13 +7,11 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING
     }
   }, {
-    classMethods: {
-      associate: (models) => {
+    associate: (models) => {
         Role.hasMany(models.User, {
           foreignKey: 'roleId'
         });
-      }
-    },
+      },
     freezeTableName: true
   });
   return Role;

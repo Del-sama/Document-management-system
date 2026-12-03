@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const model = require('../models');
 
-const secret = 'secret';
+const secret = process.env.JWT_SECRET || 'development-only-secret';
 
 const Auth = {
   verifyToken(request, response, next) {

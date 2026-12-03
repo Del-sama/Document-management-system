@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { browserHistory, Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../../browserHistory';
 
 const PrivateDocs = (props) => {
   let documentList;

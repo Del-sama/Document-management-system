@@ -2,44 +2,45 @@ const webpack = require('webpack');
 const path = require('path');
 
 module.exports = {
+  mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
   entry: [
     './client/src/js/index.jsx'
   ],
   module: {
-    loaders: [
+    rules: [
       {
         test: /\.js?$/,
-        loader: 'babel',
+        loader: 'babel-loader',
         exclude: /node_modules/
       },
       {
         test: /\.jsx$/,
-        loader: 'babel',
+        loader: 'babel-loader',
         exclude: /node_modules/
       },
         {
         test: /\.(png|jpg|jpeg)$/,
-        loaders: ['url']
+        type: 'asset/inline'
       },
       {
         test: /\.scss$/,
-        loaders: ['style', 'css', 'sass']
+        use: ['style-loader', 'css-loader', 'sass-loader']
       }
     ]
   },
   resolve: {
-    extensions: ['', '.js', '.jsx']
+    extensions: ['.js', '.jsx']
   },
   output: {
     path: path.join(__dirname, 'client/dist/'),
-    filename: 'bundle.js'
+    filename: 'bundle.js',
+    publicPath: '/'
   },
   devServer: {
     contentBase: './client/dist',
     hot: true
   },
   plugins: [
-    new webpack.optimize.OccurenceOrderPlugin(),
     new webpack.HotModuleReplacementPlugin(),
     // new webpack.NoErrorsPlugin()
   ]

@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import jwtDecode from 'jwt-decode';
-import { browserHistory, Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { browserHistory } from '../browserHistory';
 import loginAction from '../actions/authorizationManagement/loginAction';
 import Navbar from './common/nav.component';
 
